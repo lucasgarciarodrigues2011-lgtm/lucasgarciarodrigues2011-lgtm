@@ -14,10 +14,23 @@ Trabalho onde negócio, tecnologia e cliente se encontram: identifico gargalos d
 
 ## Agentes de IA e atendimento
 
-- **Atena** · agente de IA para atendimento e SDR no WhatsApp oficial (Meta Cloud API): qualifica leads, agenda reuniões, consulta processos via API, transcreve áudios, responde por voz (ElevenLabs) e transfere para humanos. Inclui inbox em tempo real, kanban de negócios e disparos por template.
+- **Atena SDR** · agente de IA de atendimento e prospecção multicanal:
+  - **WhatsApp oficial** (Meta Cloud API): qualifica leads, agenda reuniões, consulta processos via API, transcreve áudios, responde por voz (ElevenLabs) e transfere para humanos.
+  - **E-mail**: envio de campanhas e caixa de entrada integrada ao chat ao vivo, para ver e responder os clientes no mesmo lugar.
+  - **Redes sociais**: responde Direct e comentários do Instagram com IA, e a equipe pode assumir a conversa a qualquer momento.
+  - Campanhas multicanal (e-mail + WhatsApp) com prospects vindos de uma base de importadores, inbox em tempo real, kanban de negócios e funções de CRM centralizadas. React + TypeScript + Supabase (edge functions).
 - **Atlas** · agente de triagem no WhatsApp: menu de 13 departamentos, identifica o cliente por razão social, apelido ou CNPJ e direciona ao responsável pela conta, com notificação em tempo real para o operador.
 - **Gerenciador de conversas** · inbox de WhatsApp multi-número (Evolution API) com filas, departamentos, macros, análise de sentimento, resumos automáticos por IA e relatórios. React + TypeScript + Supabase.
 - **Flow CRM** · CRM com pipeline kanban, contatos e atividades, sincronizado em tempo real com a plataforma de atendimento por webhook bidirecional (fila e retry).
+
+## Comércio exterior e Portal Único Siscomex
+
+- **Aduana** · sistema aduaneiro próprio para registro e acompanhamento de processos **direto no Portal Único Siscomex**, integrado às APIs oficiais sem software intermediário.
+  - Autenticação por chave de acesso, com cache de token e controle dos limites de requisição e das paradas programadas do Portal.
+  - Webhooks do Portal para acompanhar a parametrização (canal) e rotina automática que traz as DUIMPs registradas duas vezes por dia.
+  - Módulos de processos, clientes, catálogo de produtos e operadores estrangeiros (com cadastro em lote), consultas de NCM e tabelas, DUIMP, LPCO, DU-E, pagamentos e relatórios.
+  - Em evolução: abertura de processos pela leitura de documentos (fatura e BL) com IA.
+  - Next.js 15 + Supabase, com perfis de acesso e log de todas as chamadas ao Portal.
 
 ## Plataformas e apps internos
 
